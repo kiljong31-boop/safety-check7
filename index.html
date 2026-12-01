@@ -119,10 +119,10 @@
       margin: 0;
     }
 
-    .q-photo-area { margin-top: 10px; display: block !important; visibility: visible !important; }
+    .q-photo-area { margin-top: 10px; }
     .q-photo-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .q-photo-btn {
-      display: inline-flex !important;
+      display: inline-flex;
       align-items: center;
       gap: 4px;
       padding: 6px 12px;
@@ -132,7 +132,6 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      margin-bottom: 0 !important;
     }
     .q-photo-count { font-size: 12px; color: #64748b; font-weight: 500; }
     .q-photo-input { display: none; }
@@ -175,7 +174,7 @@
       justify-content: center;
     }
 
-    .memo-group { margin-top: 18px; display: block !important; visibility: visible !important; }
+    .memo-group { margin-top: 18px; }
     .memo-group textarea {
       width: 100%;
       min-height: 84px;
@@ -337,31 +336,34 @@
     .pdf-booth-section th { background: #f1f5f9; text-align: center; }
     .pdf-booth-section td.ans { text-align: center; font-weight: bold; width: 56px; }
     .pdf-subchecks { display: block; font-size: 11px; color: #334155; margin-top: 3px; font-weight: normal; }
-    .pdf-inline-photo-cell {
-      background: #f8fafc;
-      padding: 7px 9px !important;
-    }
-    .pdf-inline-photo-label {
-      font-size: 11.5px;
-      font-weight: bold;
-      color: #0f172a;
-      margin-bottom: 5px;
-    }
 
     .pdf-memo-box {
       border: 1px solid #333;
       padding: 8px 11px;
-      margin-bottom: 4px;
+      margin-bottom: 10px;
       font-size: 12.5px;
       background: #fafafa;
       white-space: pre-wrap;
       line-height: 1.45;
     }
+    .pdf-photo-area { margin-top: 6px; }
+    .pdf-q-photo-block {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 7px 9px;
+      margin-bottom: 7px;
+      background: #fff;
+    }
+    .pdf-q-photo-title {
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #0f172a;
+    }
     .pdf-q-photo-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      margin-top: 6px;
     }
     .pdf-q-photo-grid img {
       width: 100%;
@@ -569,17 +571,9 @@
     </div>
   </div>
 
-  <div class="memo-group" id="memoGroupSection">
+  <div class="memo-group">
     <label for="memoInput">📝 특이사항 메모 (선택)</label>
     <textarea id="memoInput" placeholder="X 항목 조치 내용이나 현장 특이사항이 있으면 입력하세요."></textarea>
-    <div class="q-photo-area" id="memoPhotoArea">
-      <div class="q-photo-bar">
-        <label for="memoPhotoInput" id="memoPhotoBtn" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
-        <span class="q-photo-count" id="memoPhotoCount">0 / 5장</span>
-        <input type="file" id="memoPhotoInput" class="q-photo-input" accept="image/*" multiple onchange="handleMemoPhotos(this)" />
-      </div>
-      <div class="q-preview-grid" id="memoPreviewGrid"></div>
-    </div>
   </div>
 
   <button type="button" id="saveBoothBtn" class="save-booth-btn" onclick="saveCurrentBoothResult()">💾 현재 가판점검 결과 저장</button>
@@ -925,7 +919,6 @@
 
   const answers = Array(QUESTION_COUNT).fill(null);
   const questionPhotos = Array.from({ length: QUESTION_COUNT }, () => []);
-  let memoPhotos = [];
 
   function selectOX(index, val) {
     answers[index] = val;
@@ -1052,98 +1045,10 @@
     });
   }
 
-  async function handleMemoPhotos(inputEl) {
-    const files = Array.from(inputEl.files || []);
-    inputEl.value = "";
-    if (files.length === 0) return;
-
-    const remain = MAX_PHOTOS_PER_QUESTION - memoPhotos.length;
-    if (remain <= 0) {
-      alert("특이사항 메모는 최대 " + MAX_PHOTOS_PER_QUESTION + "장까지 첨부할 수 있습니다.");
-      return;
-    }
-
-    const targets = files.slice(0, remain);
-    if (files.length > remain) {
-      alert("특이사항 메모는 최대 " + MAX_PHOTOS_PER_QUESTION + "장까지만 추가되어 " + remain + "장만 반영됩니다.");
-    }
-
-    for (const file of targets) {
-      try {
-        const compressed = await compressFile(file);
-        memoPhotos.push(compressed);
-      } catch (err) {
-        console.error("이미지 처리 실패:", err);
-      }
-    }
-
-    renderMemoPhotos();
-  }
-
-  function removeMemoPhoto(photoIdx) {
-    memoPhotos.splice(photoIdx, 1);
-    renderMemoPhotos();
-  }
-
-  function renderMemoPhotos() {
-    const grid = document.getElementById("memoPreviewGrid");
-    const countEl = document.getElementById("memoPhotoCount");
-
-    countEl.textContent = memoPhotos.length + " / " + MAX_PHOTOS_PER_QUESTION + "장";
-    grid.innerHTML = "";
-
-    memoPhotos.forEach((dataUrl, idx) => {
-      const wrap = document.createElement("div");
-      wrap.className = "q-thumb-wrap";
-
-      const img = document.createElement("img");
-      img.src = dataUrl;
-      img.alt = "특이사항 메모 사진 " + (idx + 1);
-
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "q-remove-btn";
-      delBtn.textContent = "×";
-      delBtn.title = "사진 삭제";
-      delBtn.onclick = () => removeMemoPhoto(idx);
-
-      wrap.appendChild(img);
-      wrap.appendChild(delBtn);
-      grid.appendChild(wrap);
-    });
-  }
-
-  function ensureMemoPhotoControls() {
-    const memoGroup = document.getElementById("memoGroupSection");
-    if (!memoGroup) return;
-
-    let area = document.getElementById("memoPhotoArea");
-    if (!area) {
-      area = document.createElement("div");
-      area.id = "memoPhotoArea";
-      area.className = "q-photo-area";
-      area.innerHTML =
-        '<div class="q-photo-bar">' +
-          '<label for="memoPhotoInput" id="memoPhotoBtn" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>' +
-          '<span class="q-photo-count" id="memoPhotoCount">0 / 5장</span>' +
-          '<input type="file" id="memoPhotoInput" class="q-photo-input" accept="image/*" multiple onchange="handleMemoPhotos(this)" />' +
-        '</div>' +
-        '<div class="q-preview-grid" id="memoPreviewGrid"></div>';
-      memoGroup.appendChild(area);
-    }
-    area.style.display = "block";
-    area.style.visibility = "visible";
-  }
-
   function resetCurrentForm() {
     document.getElementById("companyInput").value = "";
     document.getElementById("boothInput").value = "";
     document.getElementById("memoInput").value = "";
-    ensureMemoPhotoControls();
-    memoPhotos = [];
-    const memoFileInput = document.getElementById("memoPhotoInput");
-    if (memoFileInput) memoFileInput.value = "";
-    renderMemoPhotos();
 
     for (let i = 0; i < QUESTION_COUNT; i++) {
       answers[i] = null;
@@ -1171,7 +1076,7 @@
     const booth = document.getElementById("boothInput").value.trim();
     const memo = document.getElementById("memoInput").value.trim();
     const hasAnswer = answers.some(a => a !== null);
-    const hasPhoto = questionPhotos.some(list => list && list.length > 0) || memoPhotos.length > 0;
+    const hasPhoto = questionPhotos.some(list => list && list.length > 0);
     const hasSubcheck = Array.from({ length: QUESTION_COUNT }, (_, i) => getCheckedSubitems(i).length > 0).some(Boolean);
     return Boolean(company || booth || memo || hasAnswer || hasPhoto || hasSubcheck);
   }
@@ -1208,7 +1113,6 @@
       booth: booth,
       inspector: INSPECTOR_NAME,
       memo: memo,
-      memoPhotos: memoPhotos.slice(),
       answers: answers.slice(),
       subitems: checkedSubitems,
       questionTexts: qTexts,
@@ -1287,9 +1191,7 @@
 
       entries.forEach(({ rec, idx }) => {
         const xCount = rec.answers.filter(a => a === "X").length;
-        const qPhotoTotal = rec.photos.reduce((sum, list) => sum + list.length, 0);
-        const mPhotoTotal = (rec.memoPhotos || []).length;
-        const photoTotal = qPhotoTotal + mPhotoTotal;
+        const photoTotal = rec.photos.reduce((sum, list) => sum + list.length, 0);
 
         const rowEl = document.createElement("div");
         rowEl.className = "saved-booth-row";
@@ -1350,6 +1252,9 @@
       "<thead><tr><th style='width:50px;'>번호</th><th>점검 항목</th><th style='width:70px;'>결과</th></tr></thead><tbody></tbody>";
     const tbody = table.querySelector("tbody");
 
+    let hasAnyPhoto = false;
+    const photoBlocks = [];
+
     rec.questionTexts.forEach((cleanText, qIdx) => {
       const ans = rec.answers[qIdx];
       const ansColor = ans === "O" ? "#2563eb" : "#dc2626";
@@ -1367,27 +1272,27 @@
 
       const photos = rec.photos[qIdx] || [];
       if (photos.length > 0) {
-        const photoTr = document.createElement("tr");
-        const photoTd = document.createElement("td");
-        photoTd.colSpan = 3;
-        photoTd.className = "pdf-inline-photo-cell";
+        hasAnyPhoto = true;
+        const block = document.createElement("div");
+        block.className = "pdf-q-photo-block";
 
-        const labelDiv = document.createElement("div");
-        labelDiv.className = "pdf-inline-photo-label";
-        labelDiv.textContent = "첨부 사진 (" + photos.length + "장)";
-        photoTd.appendChild(labelDiv);
+        const title = document.createElement("div");
+        title.className = "pdf-q-photo-title";
+        title.textContent = (qIdx + 1) + ". " + cleanText + " (" + photos.length + "장)";
 
         const grid = document.createElement("div");
         grid.className = "pdf-q-photo-grid";
+
         photos.forEach((dataUrl, pIdx) => {
           const img = document.createElement("img");
           img.src = dataUrl;
           img.alt = rec.booth + " " + (qIdx + 1) + "번 사진 " + (pIdx + 1);
           grid.appendChild(img);
         });
-        photoTd.appendChild(grid);
-        photoTr.appendChild(photoTd);
-        tbody.appendChild(photoTr);
+
+        block.appendChild(title);
+        block.appendChild(grid);
+        photoBlocks.push(block);
       }
     });
 
@@ -1398,21 +1303,21 @@
     memoBox.innerHTML =
       "<div style='font-weight:bold; margin-bottom:4px;'>[특이사항 메모]</div>" +
       "<div>" + escapeHtml(rec.memo ? rec.memo : "특이사항 없음") + "</div>";
+    section.appendChild(memoBox);
 
-    const mPhotos = rec.memoPhotos || [];
-    if (mPhotos.length > 0) {
-      const grid = document.createElement("div");
-      grid.className = "pdf-q-photo-grid";
-      mPhotos.forEach((dataUrl, pIdx) => {
-        const img = document.createElement("img");
-        img.src = dataUrl;
-        img.alt = rec.booth + " 특이사항 메모 사진 " + (pIdx + 1);
-        grid.appendChild(img);
-      });
-      memoBox.appendChild(grid);
+    const photoArea = document.createElement("div");
+    photoArea.className = "pdf-photo-area";
+    photoArea.innerHTML =
+      "<p style='font-weight:bold; text-align:left; font-size:12.5px; margin:0 0 6px;'>[항목별 현장 첨부 사진]</p>";
+
+    if (hasAnyPhoto) {
+      photoBlocks.forEach(blk => photoArea.appendChild(blk));
+    } else {
+      photoArea.innerHTML +=
+        '<div style="font-size:12px; color:#555; padding:2px 0;">첨부된 현장 사진 없음</div>';
     }
 
-    section.appendChild(memoBox);
+    section.appendChild(photoArea);
     return section;
   }
 
@@ -1680,7 +1585,6 @@
   }
 
   function initApp() {
-    ensureMemoPhotoControls();
     renderCompanyDropdown("", true);
     renderBoothDropdown("", true);
     renderSavedBoothsList();
