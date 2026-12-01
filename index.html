@@ -24,7 +24,7 @@
     h1 { font-size: 20px; margin: 0 0 16px; text-align: center; color: #0f172a; }
     .meta-group { margin-bottom: 16px; position: relative; }
     .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .meta-group label, .memo-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #475569; }
+    .meta-group label, .memo-group > label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #475569; }
     .meta-group input {
       width: 100%;
       padding: 10px 12px;
@@ -571,21 +571,20 @@
     </div>
   </div>
 
+  <!-- 특이사항 메모 + 카메라/앨범 사진 첨부 -->
   <div class="memo-group">
     <label for="memoInput">📝 특이사항 메모 (선택)</label>
     <textarea id="memoInput" placeholder="X 항목 조치 내용이나 현장 특이사항이 있으면 입력하세요."></textarea>
-  </div>
-  <div class="q-photo-area">
-        <div class="q-photo-bar">
-          <label for="photoInput-6" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
-          <span class="q-photo-count" id="photoCount-6">0 / 5장</span>
-          <input type="file" id="photoInput-6" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(6, this)" />
-        </div>
-        <div class="q-preview-grid" id="previewGrid-6"></div>
+    <div class="q-photo-area">
+      <div class="q-photo-bar">
+        <label for="memoPhotoInput" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+        <span class="q-photo-count" id="memoPhotoCount">0 / 5장</span>
+        <input type="file" id="memoPhotoInput" class="q-photo-input" accept="image/*" multiple onchange="handleMemoPhotos(this)" />
       </div>
+      <div class="q-preview-grid" id="memoPreviewGrid"></div>
     </div>
   </div>
-  
+
   <button type="button" id="saveBoothBtn" class="save-booth-btn" onclick="saveCurrentBoothResult()">💾 현재 가판점검 결과 저장</button>
 
   <div class="saved-panel">
@@ -929,6 +928,7 @@
 
   const answers = Array(QUESTION_COUNT).fill(null);
   const questionPhotos = Array.from({ length: QUESTION_COUNT }, () => []);
+  let memoPhotos = [];
 
   function selectOX(index, val) {
     answers[index] = val;
@@ -1055,10 +1055,76 @@
     });
   }
 
+  async function handleMemoPhotos(inputEl) {
+    const files = Array.from(inputEl.files || []);
+    inputEl.value = "";
+    if (files.length === 0) return;
+
+    const remain = MAX_PHOTOS_PER_QUESTION - memoPhotos.length;
+    if (remain <= 0) {
+      alert("특이사항 메모는 최대 " + MAX_PHOTOS_PER_QUESTION + "장까지 첨부할 수 있습니다.");
+      return;
+    }
+
+    const targets = files.slice(0, remain);
+    if (files.length > remain) {
+      alert("특이사항 메모는 최대 " + MAX_PHOTOS_PER_QUESTION + "장까지만 추가되어 " + remain + "장만 반영됩니다.");
+    }
+
+    for (const file of targets) {
+      try {
+        const compressed = await compressFile(file);
+        memoPhotos.push(compressed);
+      } catch (err) {
+        console.error("특이사항 이미지 처리 실패:", err);
+      }
+    }
+
+    renderMemoPhotos();
+  }
+
+  function removeMemoPhoto(photoIdx) {
+    memoPhotos.splice(photoIdx, 1);
+    renderMemoPhotos();
+  }
+
+  function renderMemoPhotos() {
+    const grid = document.getElementById("memoPreviewGrid");
+    const countEl = document.getElementById("memoPhotoCount");
+
+    countEl.textContent = memoPhotos.length + " / " + MAX_PHOTOS_PER_QUESTION + "장";
+    grid.innerHTML = "";
+
+    memoPhotos.forEach((dataUrl, idx) => {
+      const wrap = document.createElement("div");
+      wrap.className = "q-thumb-wrap";
+
+      const img = document.createElement("img");
+      img.src = dataUrl;
+      img.alt = "특이사항 사진 " + (idx + 1);
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "q-remove-btn";
+      delBtn.textContent = "×";
+      delBtn.title = "사진 삭제";
+      delBtn.onclick = () => removeMemoPhoto(idx);
+
+      wrap.appendChild(img);
+      wrap.appendChild(delBtn);
+      grid.appendChild(wrap);
+    });
+  }
+
   function resetCurrentForm() {
     document.getElementById("companyInput").value = "";
     document.getElementById("boothInput").value = "";
     document.getElementById("memoInput").value = "";
+
+    memoPhotos = [];
+    const memoFileInput = document.getElementById("memoPhotoInput");
+    if (memoFileInput) memoFileInput.value = "";
+    renderMemoPhotos();
 
     for (let i = 0; i < QUESTION_COUNT; i++) {
       answers[i] = null;
@@ -1086,7 +1152,7 @@
     const booth = document.getElementById("boothInput").value.trim();
     const memo = document.getElementById("memoInput").value.trim();
     const hasAnswer = answers.some(a => a !== null);
-    const hasPhoto = questionPhotos.some(list => list && list.length > 0);
+    const hasPhoto = questionPhotos.some(list => list && list.length > 0) || memoPhotos.length > 0;
     const hasSubcheck = Array.from({ length: QUESTION_COUNT }, (_, i) => getCheckedSubitems(i).length > 0).some(Boolean);
     return Boolean(company || booth || memo || hasAnswer || hasPhoto || hasSubcheck);
   }
@@ -1123,6 +1189,7 @@
       booth: booth,
       inspector: INSPECTOR_NAME,
       memo: memo,
+      memoPhotos: memoPhotos.slice(),
       answers: answers.slice(),
       subitems: checkedSubitems,
       questionTexts: qTexts,
@@ -1201,7 +1268,9 @@
 
       entries.forEach(({ rec, idx }) => {
         const xCount = rec.answers.filter(a => a === "X").length;
-        const photoTotal = rec.photos.reduce((sum, list) => sum + list.length, 0);
+        const qPhotoTotal = rec.photos.reduce((sum, list) => sum + list.length, 0);
+        const mPhotoTotal = (rec.memoPhotos || []).length;
+        const photoTotal = qPhotoTotal + mPhotoTotal;
 
         const rowEl = document.createElement("div");
         rowEl.className = "saved-booth-row";
@@ -1313,6 +1382,22 @@
     memoBox.innerHTML =
       "<div style='font-weight:bold; margin-bottom:4px;'>[특이사항 메모]</div>" +
       "<div>" + escapeHtml(rec.memo ? rec.memo : "특이사항 없음") + "</div>";
+
+    const mPhotos = rec.memoPhotos || [];
+    if (mPhotos.length > 0) {
+      const memoPhotoGrid = document.createElement("div");
+      memoPhotoGrid.className = "pdf-q-photo-grid";
+      memoPhotoGrid.style.marginTop = "8px";
+
+      mPhotos.forEach((dataUrl, pIdx) => {
+        const img = document.createElement("img");
+        img.src = dataUrl;
+        img.alt = rec.booth + " 특이사항 사진 " + (pIdx + 1);
+        memoPhotoGrid.appendChild(img);
+      });
+      memoBox.appendChild(memoPhotoGrid);
+    }
+
     section.appendChild(memoBox);
 
     const photoArea = document.createElement("div");
