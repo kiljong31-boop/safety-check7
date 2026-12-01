@@ -24,7 +24,7 @@
     h1 { font-size: 20px; margin: 0 0 16px; text-align: center; color: #0f172a; }
     .meta-group { margin-bottom: 16px; position: relative; }
     .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .meta-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #475569; }
+    .meta-group label, .memo-group > label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #475569; }
     .meta-group input {
       width: 100%;
       padding: 10px 12px;
@@ -128,11 +128,13 @@
       padding: 6px 12px;
       background: #334155;
       color: #fff;
+      border: none;
       border-radius: 7px;
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
+    .q-photo-btn:hover { background: #1e293b; }
     .q-photo-count { font-size: 12px; color: #64748b; font-weight: 500; }
     .q-photo-input { display: none; }
 
@@ -175,20 +177,6 @@
     }
 
     .memo-group { margin-top: 18px; }
-    .memo-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .memo-top .memo-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: #475569;
-      margin: 0;
-    }
     .memo-group textarea {
       width: 100%;
       min-height: 84px;
@@ -453,7 +441,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-0" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-0').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-0">0 / 5장</span>
           <input type="file" id="photoInput-0" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(0, this)" />
         </div>
@@ -481,7 +469,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-1" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-1').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-1">0 / 5장</span>
           <input type="file" id="photoInput-1" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(1, this)" />
         </div>
@@ -504,7 +492,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-2" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-2').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-2">0 / 5장</span>
           <input type="file" id="photoInput-2" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(2, this)" />
         </div>
@@ -522,7 +510,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-3" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-3').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-3">0 / 5장</span>
           <input type="file" id="photoInput-3" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(3, this)" />
         </div>
@@ -540,7 +528,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-4" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-4').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-4">0 / 5장</span>
           <input type="file" id="photoInput-4" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(4, this)" />
         </div>
@@ -558,7 +546,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-5" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-5').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-5">0 / 5장</span>
           <input type="file" id="photoInput-5" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(5, this)" />
         </div>
@@ -576,7 +564,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-6" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-6').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-6">0 / 5장</span>
           <input type="file" id="photoInput-6" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(6, this)" />
         </div>
@@ -585,17 +573,18 @@
     </div>
   </div>
 
+  <!-- 특이사항 메모 + 카메라/앨범 사진 첨부 버튼 -->
   <div class="memo-group">
-    <div class="memo-top">
-      <label for="memoInput" class="memo-title">📝 특이사항 메모 (선택)</label>
+    <label for="memoInput">📝 특이사항 메모 (선택)</label>
+    <textarea id="memoInput" placeholder="X 항목 조치 내용이나 현장 특이사항이 있으면 입력하세요."></textarea>
+    <div class="q-photo-area">
       <div class="q-photo-bar">
-        <label for="memoPhotoInput" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+        <button type="button" class="q-photo-btn" onclick="document.getElementById('memoPhotoInput').click()">📷 카메라 촬영 / 앨범 선택</button>
         <span class="q-photo-count" id="memoPhotoCount">0 / 5장</span>
         <input type="file" id="memoPhotoInput" class="q-photo-input" accept="image/*" multiple onchange="handleMemoPhotos(this)" />
       </div>
+      <div class="q-preview-grid" id="memoPreviewGrid"></div>
     </div>
-    <textarea id="memoInput" placeholder="X 항목 조치 내용이나 현장 특이사항이 있으면 입력하세요."></textarea>
-    <div class="q-preview-grid" id="memoPreviewGrid"></div>
   </div>
 
   <button type="button" id="saveBoothBtn" class="save-booth-btn" onclick="saveCurrentBoothResult()">💾 현재 가판점검 결과 저장</button>
@@ -1068,6 +1057,7 @@
     });
   }
 
+  // 특이사항 메모 사진 첨부 / 삭제 / 미리보기
   async function handleMemoPhotos(inputEl) {
     const files = Array.from(inputEl.files || []);
     inputEl.value = "";
@@ -1133,6 +1123,7 @@
     document.getElementById("companyInput").value = "";
     document.getElementById("boothInput").value = "";
     document.getElementById("memoInput").value = "";
+
     memoPhotos = [];
     const memoFileInput = document.getElementById("memoPhotoInput");
     if (memoFileInput) memoFileInput.value = "";
@@ -1397,28 +1388,17 @@
 
     const mPhotos = rec.memoPhotos || [];
     if (mPhotos.length > 0) {
-      hasAnyPhoto = true;
-      const mBlock = document.createElement("div");
-      mBlock.className = "pdf-q-photo-block";
-      mBlock.style.marginTop = "8px";
-
-      const mTitle = document.createElement("div");
-      mTitle.className = "pdf-q-photo-title";
-      mTitle.textContent = "특이사항 메모 첨부 사진 (" + mPhotos.length + "장)";
-
-      const mGrid = document.createElement("div");
-      mGrid.className = "pdf-q-photo-grid";
+      const memoPhotoGrid = document.createElement("div");
+      memoPhotoGrid.className = "pdf-q-photo-grid";
+      memoPhotoGrid.style.marginTop = "8px";
 
       mPhotos.forEach((dataUrl, pIdx) => {
         const img = document.createElement("img");
         img.src = dataUrl;
         img.alt = rec.booth + " 특이사항 사진 " + (pIdx + 1);
-        mGrid.appendChild(img);
+        memoPhotoGrid.appendChild(img);
       });
-
-      mBlock.appendChild(mTitle);
-      mBlock.appendChild(mGrid);
-      photoBlocks.push(mBlock);
+      memoBox.appendChild(memoPhotoGrid);
     }
 
     section.appendChild(memoBox);
@@ -1648,4 +1628,72 @@
 
       for (let i = 0; i < companyEntries.length; i++) {
         const [companyName, boothList] = companyEntries[i];
-        const recipients =
+        const recipients = getRecipientsForCompany(companyName);
+        const managerEmail = getManagerEmailForCompany(companyName);
+
+        statusMsg.innerText =
+          "업체별 PDF 생성 및 메일 발송 중 (" + (i + 1) + " / " + companyEntries.length + "): " + companyName + "...";
+
+        const pdfBase64 = await createCompanyPdfBase64(companyName, boothList, dateStr);
+        const fileName =
+          yymmdd +
+          sanitizeFilePart(companyName) +
+          sanitizeFilePart(INSPECTOR_NAME) +
+          ".pdf";
+
+        const boothNames = boothList.map(b => b.booth);
+
+        await sendCompanyEmailPayload({
+          inspector: INSPECTOR_NAME,
+          company: companyName,
+          booth: boothNames.join(", "),
+          boothCount: boothList.length,
+          date: dateStr,
+          adminRecipients: INSPECTOR_ADMIN_EMAILS,
+          managerEmail: managerEmail,
+          recipients: recipients,
+          fileName: fileName,
+          mimeType: "application/pdf",
+          pdfBase64: pdfBase64
+        });
+
+        sentSummary.push(fileName + " [" + recipients.join(", ") + "]");
+
+        if (i < companyEntries.length - 1) {
+          await new Promise(resolve => setTimeout(resolve, 600));
+        }
+      }
+
+      savedBoothRecords = [];
+      renderSavedBoothsList();
+      resetCurrentForm();
+
+      statusMsg.style.color = "#16a34a";
+      statusMsg.innerHTML =
+        "✅ 저장된 총 " + sentSummary.length + "개 업체 PDF를 모두 이메일로 발송 요청하였으며 목록이 초기화되었습니다.<br>" +
+        "<span style='font-size:12.5px; color:#334155;'>발송 내역: " + escapeHtml(sentSummary.join(" | ")) + "</span>";
+    } catch (error) {
+      console.error(error);
+      statusMsg.style.color = "#dc2626";
+      statusMsg.innerText = "❌ 업체별 PDF 생성 또는 메일 발송 중 오류가 발생했습니다. 다시 시도해 주세요.";
+    } finally {
+      submitBtn.disabled = false;
+      saveBoothBtn.disabled = false;
+    }
+  }
+
+  function initApp() {
+    renderCompanyDropdown("", true);
+    renderBoothDropdown("", true);
+    renderSavedBoothsList();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initApp);
+  } else {
+    initApp();
+  }
+</script>
+
+</body>
+</html>
