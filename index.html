@@ -573,19 +573,20 @@
     </div>
   </div>
 
-  <!-- 특이사항 메모 + 카메라/앨범 사진 첨부 버튼 -->
+  <!-- 특이사항 메모 + 사진 첨부 버튼 추가 -->
   <div class="memo-group">
-    <label for="memoInput">📝 특이사항 메모 (선택)</label>
+    <label for="memoInput" class="section-label">📝 특이사항 메모 (선택)</label>
     <textarea id="memoInput" placeholder="X 항목 조치 내용이나 현장 특이사항이 있으면 입력하세요."></textarea>
     <div class="q-photo-area">
       <div class="q-photo-bar">
-        <button type="button" class="q-photo-btn" onclick="document.getElementById('memoPhotoInput').click()">📷 카메라 촬영 / 앨범 선택</button>
+        <label for="memoPhotoInput" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
         <span class="q-photo-count" id="memoPhotoCount">0 / 5장</span>
         <input type="file" id="memoPhotoInput" class="q-photo-input" accept="image/*" multiple onchange="handleMemoPhotos(this)" />
       </div>
       <div class="q-preview-grid" id="memoPreviewGrid"></div>
     </div>
   </div>
+
 
   <button type="button" id="saveBoothBtn" class="save-booth-btn" onclick="saveCurrentBoothResult()">💾 현재 가판점검 결과 저장</button>
 
