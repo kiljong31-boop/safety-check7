@@ -128,11 +128,15 @@
       padding: 6px 12px;
       background: #334155;
       color: #fff;
+      border: none;
       border-radius: 7px;
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
     }
+    .q-photo-btn:hover { background: #1e293b; }
     .q-photo-count { font-size: 12px; color: #64748b; font-weight: 500; }
     .q-photo-input { display: none; }
 
@@ -188,7 +192,7 @@
 
     .save-booth-btn {
       width: 100%;
-      margin-top: 12px;
+      margin-top: 14px;
       padding: 12px 14px;
       background: var(--secondary);
       color: #fff;
@@ -439,7 +443,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-0" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-0').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-0">0 / 5장</span>
           <input type="file" id="photoInput-0" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(0, this)" />
         </div>
@@ -467,7 +471,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-1" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-1').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-1">0 / 5장</span>
           <input type="file" id="photoInput-1" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(1, this)" />
         </div>
@@ -490,7 +494,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-2" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-2').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-2">0 / 5장</span>
           <input type="file" id="photoInput-2" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(2, this)" />
         </div>
@@ -508,7 +512,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-3" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-3').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-3">0 / 5장</span>
           <input type="file" id="photoInput-3" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(3, this)" />
         </div>
@@ -526,7 +530,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-4" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-4').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-4">0 / 5장</span>
           <input type="file" id="photoInput-4" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(4, this)" />
         </div>
@@ -544,7 +548,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-5" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-5').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-5">0 / 5장</span>
           <input type="file" id="photoInput-5" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(5, this)" />
         </div>
@@ -562,7 +566,7 @@
       </div>
       <div class="q-photo-area">
         <div class="q-photo-bar">
-          <label for="photoInput-6" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+          <button type="button" class="q-photo-btn" onclick="document.getElementById('photoInput-6').click()">📷 카메라 촬영 / 앨범 선택</button>
           <span class="q-photo-count" id="photoCount-6">0 / 5장</span>
           <input type="file" id="photoInput-6" class="q-photo-input" accept="image/*" multiple onchange="handleQuestionPhotos(6, this)" />
         </div>
@@ -571,13 +575,13 @@
     </div>
   </div>
 
-  <!-- 특이사항 메모 + 카메라/앨범 사진 첨부 -->
+  <!-- 특이사항 메모 + 카메라/앨범 사진 첨부 버튼 -->
   <div class="memo-group">
     <label for="memoInput">📝 특이사항 메모 (선택)</label>
     <textarea id="memoInput" placeholder="X 항목 조치 내용이나 현장 특이사항이 있으면 입력하세요."></textarea>
     <div class="q-photo-area">
       <div class="q-photo-bar">
-        <label for="memoPhotoInput" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+        <button type="button" class="q-photo-btn" onclick="document.getElementById('memoPhotoInput').click()">📷 카메라 촬영 / 앨범 선택</button>
         <span class="q-photo-count" id="memoPhotoCount">0 / 5장</span>
         <input type="file" id="memoPhotoInput" class="q-photo-input" accept="image/*" multiple onchange="handleMemoPhotos(this)" />
       </div>
@@ -1055,6 +1059,7 @@
     });
   }
 
+  // 특이사항 메모 사진 첨부 / 삭제 / 미리보기
   async function handleMemoPhotos(inputEl) {
     const files = Array.from(inputEl.files || []);
     inputEl.value = "";
