@@ -24,7 +24,7 @@
     h1 { font-size: 20px; margin: 0 0 16px; text-align: center; color: #0f172a; }
     .meta-group { margin-bottom: 16px; position: relative; }
     .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .meta-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #475569; }
+    .meta-group label, .memo-group label.section-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #475569; }
     .meta-group input {
       width: 100%;
       padding: 10px 12px;
@@ -175,20 +175,6 @@
     }
 
     .memo-group { margin-top: 18px; }
-    .memo-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-    .memo-header label {
-      font-size: 13px;
-      font-weight: 600;
-      color: #475569;
-      margin: 0;
-    }
     .memo-group textarea {
       width: 100%;
       min-height: 84px;
@@ -378,7 +364,6 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      margin-top: 6px;
     }
     .pdf-q-photo-grid img {
       width: 100%;
@@ -586,17 +571,18 @@
     </div>
   </div>
 
+  <!-- 특이사항 메모 + 카메라/앨범 사진 첨부 버튼 추가 -->
   <div class="memo-group">
-    <div class="memo-header">
-      <label for="memoInput">📝 특이사항 메모 (선택)</label>
+    <label for="memoInput" class="section-label">📝 특이사항 메모 (선택)</label>
+    <textarea id="memoInput" placeholder="X 항목 조치 내용이나 현장 특이사항이 있으면 입력하세요."></textarea>
+    <div class="q-photo-area">
       <div class="q-photo-bar">
         <label for="memoPhotoInput" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
         <span class="q-photo-count" id="memoPhotoCount">0 / 5장</span>
         <input type="file" id="memoPhotoInput" class="q-photo-input" accept="image/*" multiple onchange="handleMemoPhotos(this)" />
       </div>
+      <div class="q-preview-grid" id="memoPreviewGrid"></div>
     </div>
-    <textarea id="memoInput" placeholder="X 항목 조치 내용이나 현장 특이사항이 있으면 입력하세요."></textarea>
-    <div class="q-preview-grid" id="memoPreviewGrid"></div>
   </div>
 
   <button type="button" id="saveBoothBtn" class="save-booth-btn" onclick="saveCurrentBoothResult()">💾 현재 가판점검 결과 저장</button>
@@ -1069,6 +1055,7 @@
     });
   }
 
+  // 특이사항 메모 사진 첨부 / 삭제 / 미리보기
   async function handleMemoPhotos(inputEl) {
     const files = Array.from(inputEl.files || []);
     inputEl.value = "";
@@ -1090,7 +1077,7 @@
         const compressed = await compressFile(file);
         memoPhotos.push(compressed);
       } catch (err) {
-        console.error("이미지 처리 실패:", err);
+        console.error("특이사항 이미지 처리 실패:", err);
       }
     }
 
@@ -1115,7 +1102,7 @@
 
       const img = document.createElement("img");
       img.src = dataUrl;
-      img.alt = "특이사항 메모 사진 " + (idx + 1);
+      img.alt = "특이사항 사진 " + (idx + 1);
 
       const delBtn = document.createElement("button");
       delBtn.type = "button";
@@ -1134,6 +1121,7 @@
     document.getElementById("companyInput").value = "";
     document.getElementById("boothInput").value = "";
     document.getElementById("memoInput").value = "";
+
     memoPhotos = [];
     const memoFileInput = document.getElementById("memoPhotoInput");
     if (memoFileInput) memoFileInput.value = "";
@@ -1398,16 +1386,17 @@
 
     const mPhotos = rec.memoPhotos || [];
     if (mPhotos.length > 0) {
-      hasAnyPhoto = true;
-      const grid = document.createElement("div");
-      grid.className = "pdf-q-photo-grid";
+      const memoPhotoGrid = document.createElement("div");
+      memoPhotoGrid.className = "pdf-q-photo-grid";
+      memoPhotoGrid.style.marginTop = "8px";
+
       mPhotos.forEach((dataUrl, pIdx) => {
         const img = document.createElement("img");
         img.src = dataUrl;
-        img.alt = rec.booth + " 특이사항 메모 사진 " + (pIdx + 1);
-        grid.appendChild(img);
+        img.alt = rec.booth + " 특이사항 사진 " + (pIdx + 1);
+        memoPhotoGrid.appendChild(img);
       });
-      memoBox.appendChild(grid);
+      memoBox.appendChild(memoPhotoGrid);
     }
 
     section.appendChild(memoBox);
