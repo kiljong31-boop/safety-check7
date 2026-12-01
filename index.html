@@ -119,10 +119,10 @@
       margin: 0;
     }
 
-    .q-photo-area { margin-top: 10px; }
+    .q-photo-area { margin-top: 10px; display: block !important; visibility: visible !important; }
     .q-photo-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .q-photo-btn {
-      display: inline-flex;
+      display: inline-flex !important;
       align-items: center;
       gap: 4px;
       padding: 6px 12px;
@@ -175,7 +175,7 @@
       justify-content: center;
     }
 
-    .memo-group { margin-top: 18px; }
+    .memo-group { margin-top: 18px; display: block !important; visibility: visible !important; }
     .memo-group textarea {
       width: 100%;
       min-height: 84px;
@@ -572,9 +572,9 @@
   <div class="memo-group" id="memoGroupSection">
     <label for="memoInput">📝 특이사항 메모 (선택)</label>
     <textarea id="memoInput" placeholder="X 항목 조치 내용이나 현장 특이사항이 있으면 입력하세요."></textarea>
-    <div class="q-photo-area">
+    <div class="q-photo-area" id="memoPhotoArea">
       <div class="q-photo-bar">
-        <label for="memoPhotoInput" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
+        <label for="memoPhotoInput" id="memoPhotoBtn" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>
         <span class="q-photo-count" id="memoPhotoCount">0 / 5장</span>
         <input type="file" id="memoPhotoInput" class="q-photo-input" accept="image/*" multiple onchange="handleMemoPhotos(this)" />
       </div>
@@ -1113,10 +1113,33 @@
     });
   }
 
+  function ensureMemoPhotoControls() {
+    const memoGroup = document.getElementById("memoGroupSection");
+    if (!memoGroup) return;
+
+    let area = document.getElementById("memoPhotoArea");
+    if (!area) {
+      area = document.createElement("div");
+      area.id = "memoPhotoArea";
+      area.className = "q-photo-area";
+      area.innerHTML =
+        '<div class="q-photo-bar">' +
+          '<label for="memoPhotoInput" id="memoPhotoBtn" class="q-photo-btn">📷 카메라 촬영 / 앨범 선택</label>' +
+          '<span class="q-photo-count" id="memoPhotoCount">0 / 5장</span>' +
+          '<input type="file" id="memoPhotoInput" class="q-photo-input" accept="image/*" multiple onchange="handleMemoPhotos(this)" />' +
+        '</div>' +
+        '<div class="q-preview-grid" id="memoPreviewGrid"></div>';
+      memoGroup.appendChild(area);
+    }
+    area.style.display = "block";
+    area.style.visibility = "visible";
+  }
+
   function resetCurrentForm() {
     document.getElementById("companyInput").value = "";
     document.getElementById("boothInput").value = "";
     document.getElementById("memoInput").value = "";
+    ensureMemoPhotoControls();
     memoPhotos = [];
     const memoFileInput = document.getElementById("memoPhotoInput");
     if (memoFileInput) memoFileInput.value = "";
@@ -1657,6 +1680,7 @@
   }
 
   function initApp() {
+    ensureMemoPhotoControls();
     renderCompanyDropdown("", true);
     renderBoothDropdown("", true);
     renderSavedBoothsList();
